@@ -45,6 +45,9 @@ def main() -> None:
     if args.ignore:
         ignore_patterns = args.ignore.split("|")
 
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
+
     print(args.path)
     walk(args.path, ignore=ignore_patterns)
     root = sys.argv[1] if len(sys.argv) > 1 else "."
